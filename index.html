@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Written Exam: Comprehensive Physics - فيزياء 11 عام | Mr. Mohammed Hesham</title>
+<meta name="description" content="امتحان كتابي شامل عن الموجات، المغناطيسية، الفيزياء الفلكية، الغازات، والصوت - فيزياء صف 11 عام">
+<meta name="author" content="Mr. Mohammed Hesham">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
+body.en-mode { font-family: 'Inter', sans-serif; direction: ltr; }
+.arabic-math { font-family: 'Amiri', 'Cairo', serif; }
+.math-display { display: inline-block; direction: ltr; font-family: 'Amiri', serif; font-size: 1.15em; padding: 2px 8px; background: #fef3c7; border-radius: 4px; margin: 2px; color: #92400e; font-weight: 700; }
+.save-indicator { position: fixed; bottom: 20px; left: 20px; z-index: 200; background: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+body.en-mode .save-indicator { left: auto; right: 20px; }
+.save-indicator.show { opacity: 1; }
+.lang-switch { position: fixed; top: 16px; left: 16px; z-index: 100; background: white; padding: 6px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; gap: 4px; border: 2px solid #b45309; }
+body.en-mode .lang-switch { left: auto; right: 16px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: all 0.3s; border: none; font-size: 0.875rem; background: transparent; color: #6b7280; }
+.lang-btn.active { background: #b45309; color: white; box-shadow: 0 2px 6px rgba(180,83,9,0.4); }
+.timer-warning { color: #dc2626 !important; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.7; } }
+@media print { .no-print { display: none !important; } .model-box { display: none !important; } textarea { border: 1px solid #9ca3af !important; } }
+.svg-graph { display: block; margin: 12px auto; background: white; border: 2px solid #e5e7eb; border-radius: 12px; padding: 8px; max-width: 100%; }
+.graph-container { text-align: center; margin: 10px 0; }
+.q-card { background: white; border: 2px solid #b45309; border-radius: 16px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.q-statement { background: #fef3c7; border: 2px solid #b45309; border-radius: 8px; padding: 12px; font-size: 1.02rem; font-weight: 700; color: #92400e; }
+.answer-area { width: 100%; min-height: 190px; border: 2px solid #b45309; border-radius: 10px; background: #fffbeb; padding: 12px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 2; background-image: repeating-linear-gradient(transparent, transparent 31px, #94a3b8 32px); resize: vertical; }
+.answer-area:focus { outline: none; border-color: #dc2626; background-color: #fef2f2; }
+.model-box { background: #f0fdf4; border: 2px solid #16a34a; border-radius: 10px; padding: 14px; margin-top: 12px; }
+.model-step { padding: 6px 10px; border-bottom: 1px dashed #86efac; font-family: 'Amiri', 'Cairo', serif; direction: ltr; text-align: left; font-size: 1.02rem; color: #14532d; }
+.model-step .step-no { display: inline-block; background: #16a34a; color: white; border-radius: 50%; width: 22px; height: 22px; text-align: center; font-size: 0.8rem; line-height: 22px; margin-right: 8px; font-family: 'Cairo', sans-serif; }
+.final-answer { background: #dcfce7; border: 2px solid #16a34a; border-radius: 8px; padding: 10px; margin-top: 10px; text-align: center; font-weight: 800; color: #166534; font-size: 1.1rem; font-family: 'Amiri', serif; direction: ltr; }
+.rubric-chip { display: inline-block; background: #fef3c7; border: 1px solid #b45309; color: #92400e; border-radius: 14px; padding: 2px 10px; font-size: 0.75rem; margin: 2px; font-weight: 600; }
+.score-input { width: 70px; border: 2px solid #b45309; border-radius: 8px; padding: 6px; text-align: center; font-weight: 800; font-size: 1.1rem; color: #92400e; background: #fffbeb; }
+.check-item { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #374151; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 4px 10px; }
+.section-head { background: linear-gradient(135deg, #b45309, #92400e); color: white; border-radius: 12px; padding: 10px 20px; font-weight: 800; font-size: 1.15rem; margin: 30px 0 18px; box-shadow: 0 4px 10px rgba(180,83,9,0.3); }
+.formula-box { background: #fef3c7; border: 2px solid #b45309; border-radius: 8px; padding: 12px; margin: 10px 0; font-family: 'Amiri', serif; direction: ltr; text-align: center; }
+</style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+<div class="lang-switch no-print">
+<button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">عربي</button>
+<button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+</div>
+
+<div id="saveIndicator" class="save-indicator">💾 <span data-ar="تم الحفظ" data-en="Saved">تم الحفظ</span></div>
+
+<div id="timer-container" class="max-w-4xl mx-auto mb-4 text-center no-print">
+<div class="bg-white p-4 rounded-2xl shadow-lg inline-block border-2 border-amber-100">
+<span class="text-gray-600 ml-2">⏰ <span data-ar="الوقت المتبقي:" data-en="Time Left:">الوقت المتبقي:</span></span>
+<span id="timer" class="text-2xl font-bold text-amber-700 font-mono">90:00</span>
+<span class="ml-3 inline-block bg-amber-700 text-white px-3 py-1 rounded-full text-xs font-bold">📝 <span data-ar="امتحان كتابي (مقالي)" data-en="Written Exam">امتحان كتابي (مقالي)</span> - 10 <span data-ar="مسائل" data-en="Problems">مسائل</span></span>
+</div>
+</div>
+
+<div class="max-w-4xl mx-auto mb-6 flex flex-wrap gap-3 justify-center no-print">
+<button onclick="toggleAllModels()" class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-xl font-medium transition shadow">🔑 <span data-ar="إظهار/إخفاء الحلول النموذجية" data-en="Show/Hide Model Solutions">إظهار/إخفاء الحلول النموذجية</span></button>
+<button onclick="gradeExam()" class="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-xl font-medium transition shadow">🧮 <span data-ar="احتساب المجموع" data-en="Compute Total">احتساب المجموع</span></button>
+<button onclick="window.print()" class="bg-gray-700 hover:bg-gray-900 text-white px-5 py-2 rounded-xl font-medium transition shadow">🖨️ <span data-ar="طباعة" data-en="Print">طباعة</span></button>
+<button onclick="clearProgress()" class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl font-medium transition shadow">🗑️ <span data-ar="مسح المحفوظ" data-en="Clear Saved">مسح المحفوظ</span></button>
+</div>
+
+<header class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-2xl mb-6 border-4 border-amber-500">
+<div class="text-center">
+<div class="inline-block bg-amber-700 text-white px-6 py-2 rounded-full text-sm font-bold mb-4">PHYSICS GRADE 11 GENERAL - COMPREHENSIVE WRITTEN EXAM</div>
+<h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">📝 <span data-ar="امتحان فيزياء شامل: الموجات، المغناطيسية، الفلك والغازات" data-en="Comprehensive Physics: Waves, Magnetism, Astrophysics & Gases">امتحان فيزياء شامل: الموجات، المغناطيسية، الفلك والغازات</span></h1>
+<h2 class="text-xl text-amber-700 font-semibold mb-2"><span data-ar="السؤال 26: تغطية شاملة لمواصفات الامتحان" data-en="Question 26: Full Exam Specification Coverage">السؤال 26: تغطية شاملة لمواصفات الامتحان</span></h2>
+<p class="text-gray-600 mb-3"><span data-ar="حلّل المسائل، اكتب القوانين، عوّض بالقيم، واستنتج النتائج مع الوحدات الصحيحة" data-en="Analyze problems, write laws, substitute values, and state conclusions with correct units">حلّل المسائل، اكتب القوانين، عوّض بالقيم، واستنتج النتائج مع الوحدات الصحيحة</span></p>
+<p class="text-sm text-green-700 font-semibold">💾 <span data-ar="يُحفظ حلّك تلقائياً" data-en="Auto-saves while typing">يُحفظ حلّك تلقائياً</span> | 📊 <span data-ar="كل مسألة 10 درجات — المجموع 100" data-en="10 pts each — Total 100">كل مسألة 10 درجات — المجموع 100</span></p>
+</div>
+<div class="mt-5 flex flex-wrap justify-center gap-4 text-sm text-gray-600">
+<span>📅 <span data-ar="التاريخ:" data-en="Date:">التاريخ:</span> <input type="text" id="examDate" class="border-b-2 border-amber-300 bg-transparent w-32 text-center"></span>
+<span>😊 <span data-ar="الاسم:" data-en="Name:">الاسم:</span> <input type="text" id="studentName" class="border-b-2 border-amber-300 bg-transparent w-44 text-center" placeholder="اكتب اسمك"></span>
+<span>🏫 <span data-ar="الشعبة:" data-en="Class:">الشعبة:</span> <input type="text" id="studentClass" class="border-b-2 border-amber-300 bg-transparent w-28 text-center" placeholder="الشعبة"></span>
+</div>
+<div class="mt-5 bg-amber-50 border-2 border-amber-300 rounded-xl p-4 text-sm">
+<p class="font-bold text-amber-800 mb-2 text-center">📋 <span data-ar="معيار التصحيح (10 درجات لكل مسألة):" data-en="Grading Rubric (10 points per problem):">معيار التصحيح (10 درجات لكل مسألة):</span></p>
+<div class="text-center">
+<span class="rubric-chip">2 <span data-ar="درجة: المعطيات والرموز" data-en="pts: data & symbols">درجة: المعطيات والرموز</span></span>
+<span class="rubric-chip">3 <span data-ar="درجات: القانون الصحيح" data-en="pts: correct law">درجات: القانون الصحيح</span></span>
+<span class="rubric-chip">3 <span data-ar="درجات: التعويض والحساب" data-en="pts: substitution & calc">درجات: التعويض والحساب</span></span>
+<span class="rubric-chip">2 <span data-ar="نقطة: النتيجة بالوحدة" data-en="pts: result with unit">نقطة: النتيجة بالوحدة</span></span>
+</div>
+</div>
+<div id="method-holder" class="mt-4"></div>
+</header>
+
+<main class="max-w-4xl mx-auto" id="exam-content"></main>
+
+<div id="results-panel" class="max-w-4xl mx-auto mt-8 bg-white p-8 rounded-3xl shadow-2xl border-4 border-amber-500 hidden no-print">
+<h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">🏆 <span data-ar="بطاقة النتيجة" data-en="Result Card">بطاقة النتيجة</span> 🏆</h2>
+<div class="grid md:grid-cols-3 gap-4 mb-6">
+<div class="bg-amber-50 p-4 rounded-xl text-center"><p>😊 <span data-ar="الاسم" data-en="Name">الاسم</span></p><p id="res-name" class="font-bold text-xl text-amber-700">-</p></div>
+<div class="bg-orange-50 p-4 rounded-xl text-center"><p>📅 <span data-ar="التاريخ" data-en="Date">التاريخ</span></p><p id="res-date" class="font-bold text-xl text-orange-700">-</p></div>
+<div class="bg-amber-50 p-4 rounded-xl text-center"><p>🌟 <span data-ar="المجموع" data-en="Total">المجموع</span></p><p id="res-total" class="font-bold text-3xl text-amber-700">0 / 100</p></div>
+</div>
+<div class="text-center mb-6">
+<span id="success-badge" class="inline-block px-4 py-1 rounded-full font-bold bg-amber-100 text-amber-800">-</span>
+<p id="success-percent" class="text-4xl font-bold text-amber-700 mt-2">0%</p>
+</div>
+<div class="bg-gray-50 p-5 rounded-xl mb-6">
+<h3 class="font-bold text-lg mb-3 text-gray-800">📊 <span data-ar="درجات المسائل:" data-en="Problem Scores:">درجات المسائل:</span></h3>
+<div class="space-y-2" id="per-problem-scores"></div>
+</div>
+<div class="text-center">
+<button id="sendEmailBtn" onclick="sendResultsToEmail()" class="bg-gradient-to-r from-amber-700 to-orange-600 text-white text-lg px-8 py-3 rounded-2xl font-bold shadow-xl transition">📧 <span data-ar="أرسل الإجابات والدرجات للمعلم" data-en="Send Answers & Scores to Teacher">أرسل الإجابات والدرجات للمعلم</span></button>
+<p id="emailStatus" class="text-sm mt-2 font-medium"></p>
+</div>
+</div>
+
+<footer class="max-w-4xl mx-auto mt-10 mb-8 text-center text-gray-500 text-sm no-print">
+© Written Physics Exam: Comprehensive - Grade 11 General | Mr. Mohammed Hesham 📝
+</footer>
+
+<script>
+const PUBLIC_KEY = "Rb3Lq8tXaFmc5YHUH";
+const SERVICE_ID = "service_w15m64i";
+const TEMPLATE_ID = "template_5b0u2tq";
+const TARGET_EMAIL = "mohammedhesham872@gmail.com";
+emailjs.init(PUBLIC_KEY);
+
+const STORAGE_KEY = 'physics_comprehensive_g11_v1';
+const TOTAL_TIME = 5400;
+
+let currentLang = 'ar';
+let timeRemaining = TOTAL_TIME;
+let timerInterval = null;
+let modelsVisible = false;
+let studentAnswers = {};
+let studentScores = {};
+let studentChecks = {};
+let saveIndicatorTimeout = null;
+
+function showSaveIndicator(){const i=document.getElementById('saveIndicator');i.classList.add('show');if(saveIndicatorTimeout)clearTimeout(saveIndicatorTimeout);saveIndicatorTimeout=setTimeout(()=>i.classList.remove('show'),1200)}
+function saveState(show=true){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({lang:currentLang,studentName:document.getElementById('studentName').value,studentClass:document.getElementById('studentClass').value,examDate:document.getElementById('examDate').value,answers:studentAnswers,scores:studentScores,checks:studentChecks,timeRemaining:timeRemaining,savedAt:Date.now()}));if(show)showSaveIndicator()}catch(e){console.error(e)}}
+function loadState(){try{const s=localStorage.getItem(STORAGE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function clearProgress(){if(confirm(currentLang==='ar'?'⚠️ مسح كل الحلول والدرجات المحفوظة؟':'⚠️ Clear all saved solutions and scores?')){localStorage.removeItem(STORAGE_KEY);location.reload()}}
+
+// ==================== SVG DIAGRAMS ====================
+const svgGraphs = {
+fig_em_wave: `<svg class="svg-graph" width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="470" height="230" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="240" y="26" text-anchor="middle" font-size="14" fill="#92400e" font-weight="bold">⚡ الموجات الكهرومغناطيسية: مستعرضة وتنتقل في الفراغ</text>
+<line x1="50" y1="120" x2="430" y2="120" stroke="#374151" stroke-width="2"/>
+<path d="M 50 120 Q 100 80 150 120 T 250 120 T 350 120 T 430 120" fill="none" stroke="#dc2626" stroke-width="3"/>
+<line x1="150" y1="120" x2="150" y2="80" stroke="#16a34a" stroke-width="2" marker-end="url(#emA)"/>
+<line x1="150" y1="120" x2="150" y2="160" stroke="#16a34a" stroke-width="2" marker-end="url(#emA)"/>
+<text x="135" y="100" font-size="10" fill="#16a34a" font-weight="bold">E</text>
+<text x="165" y="100" font-size="9" fill="#166534">المجال الكهربائي</text>
+<line x1="200" y1="120" x2="200" y2="70" stroke="#2563eb" stroke-width="2" marker-end="url(#emA)"/>
+<text x="205" y="90" font-size="10" fill="#2563eb" font-weight="bold">B</text>
+<text x="220" y="90" font-size="9" fill="#1e40af">المجال المغناطيسي</text>
+<text x="240" y="195" text-anchor="middle" font-size="11" fill="#92400e" font-family="'Amiri',serif" font-weight="bold">v = f × λ | السرعة في الفراغ = 3×10⁸ m/s</text>
+<text x="240" y="215" text-anchor="middle" font-size="9.5" fill="#92400e">E و B متعامدان ومتعامدان على اتجاه الانتشار</text>
+<defs><marker id="emA" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0,0 L8,0 L4,7 z" fill="#374151"/></marker></defs>
+</svg>`,
+
+fig_magnet: `<svg class="svg-graph" width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="470" height="230" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="240" y="26" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="bold">🧲 خطوط المجال المغناطيسي: من N إلى S</text>
+<rect x="180" y="100" width="120" height="40" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+<text x="210" y="125" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">N</text>
+<text x="270" y="125" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">S</text>
+<path d="M 180 120 Q 120 80 180 120" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#mA)"/>
+<path d="M 300 120 Q 360 80 300 120" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#mA)"/>
+<path d="M 180 120 Q 240 160 300 120" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#mA)"/>
+<path d="M 180 120 Q 240 80 300 120" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#mA)"/>
+<text x="240" y="185" text-anchor="middle" font-size="10.5" fill="#1e40af" font-weight="bold">الخطوط تخرج من القطب الشمالي وتدخل الجنوبي</text>
+<text x="240" y="205" text-anchor="middle" font-size="9.5" fill="#1e40af">الأقطاب المتشابهة تتنافر والمختلفة تتجاذب</text>
+<defs><marker id="mA" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0,0 L8,0 L4,7 z" fill="#7c3aed"/></marker></defs>
+</svg>`,
+
+fig_boyle: `<svg class="svg-graph" width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="470" height="230" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text x="240" y="26" text-anchor="middle" font-size="13" fill="#065f46" font-weight="bold">📊 قانون بويل: p₁V₁ = p₂V₂ (ثبات درجة الحرارة)</text>
+<line x1="80" y1="180" x2="400" y2="180" stroke="#374151" stroke-width="2"/>
+<line x1="80" y1="50" x2="80" y2="180" stroke="#374151" stroke-width="2"/>
+<text x="240" y="205" text-anchor="middle" font-size="10" fill="#065f46" font-weight="bold">الحجم V (m³)</text>
+<text x="40" y="115" text-anchor="middle" font-size="10" fill="#065f46" font-weight="bold" transform="rotate(-90 40 115)">الضغط p (Pa)</text>
+<path d="M 100 60 Q 200 120 380 170" fill="none" stroke="#dc2626" stroke-width="3"/>
+<circle cx="150" cy="85" r="5" fill="#16a34a"/>
+<circle cx="300" cy="145" r="5" fill="#16a34a"/>
+<text x="160" y="80" font-size="9" fill="#166534">(V₁, p₁)</text>
+<text x="310" y="140" font-size="9" fill="#166534">(V₂, p₂)</text>
+<rect x="150" y="210" width="180" height="0" rx="0" fill="none"/>
+<text x="240" y="225" text-anchor="middle" font-size="11" fill="#065f46" font-family="'Amiri',serif" font-weight="bold">الضغط يتناسب عكسياً مع الحجم</text>
+</svg>`,
+
+fig_sound: `<svg class="svg-graph" width="480" height="230" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="470" height="220" rx="12" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="240" y="26" text-anchor="middle" font-size="13" fill="#9f1239" font-weight="bold">🔊 الموجات الصوتية: طولية وميكانيكية</text>
+<g stroke="#ec4899" stroke-width="1.5">
+<line x1="80" y1="80" x2="80" y2="140"/><line x1="100" y1="80" x2="100" y2="140"/><line x1="120" y1="80" x2="120" y2="140"/>
+<line x1="140" y1="80" x2="140" y2="140"/><line x1="160" y1="80" x2="160" y2="140"/><line x1="180" y1="80" x2="180" y2="140"/>
+<line x1="200" y1="80" x2="200" y2="140"/><line x1="220" y1="80" x2="220" y2="140"/><line x1="240" y1="80" x2="240" y2="140"/>
+<line x1="260" y1="80" x2="260" y2="140"/><line x1="280" y1="80" x2="280" y2="140"/><line x1="300" y1="80" x2="300" y2="140"/>
+<line x1="320" y1="80" x2="320" y2="140"/><line x1="340" y1="80" x2="340" y2="140"/><line x1="360" y1="80" x2="360" y2="140"/>
+<line x1="380" y1="80" x2="380" y2="140"/><line x1="400" y1="80" x2="400" y2="140"/>
+</g>
+<line x1="80" y1="110" x2="400" y2="110" stroke="#374151" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="140" y1="95" x2="140" y2="125" stroke="#dc2626" stroke-width="2.5" marker-end="url(#sA)"/>
+<line x1="140" y1="95" x2="140" y2="125" stroke="#dc2626" stroke-width="2.5" marker-end="url(#sA)" transform="rotate(180 140 110)"/>
+<text x="120" y="88" font-size="9" fill="#dc2626" font-weight="bold">تضاغط</text>
+<text x="200" y="88" font-size="9" fill="#2563eb" font-weight="bold">تخلخل</text>
+<rect x="100" y="155" width="280" height="60" rx="8" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<text x="240" y="175" text-anchor="middle" font-size="10.5" fill="#9f1239" font-family="'Amiri',serif" font-weight="bold">f = 1/T | v = f × λ</text>
+<text x="240" y="195" text-anchor="middle" font-size="9.5" fill="#9f1239">مدى السمع البشري: 20 Hz إلى 20,000 Hz</text>
+<text x="240" y="210" text-anchor="middle" font-size="9" fill="#9f1239">الصوت يحتاج وسط مادي (لا ينتقل في الفراغ)</text>
+<defs><marker id="sA" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0,0 L8,0 L4,7 z" fill="#374151"/></marker></defs>
+</svg>`,
+
+fig_snell: `<svg class="svg-graph" width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="470" height="230" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="240" y="26" text-anchor="middle" font-size="13" fill="#5b21b6" font-weight="bold">💡 قانون سنل للانكسار: n₁ sin θ₁ = n₂ sin θ₂</text>
+<line x1="80" y1="120" x2="400" y2="120" stroke="#374151" stroke-width="2"/>
+<text x="240" y="110" text-anchor="middle" font-size="10" fill="#374151">السطح الفاصل</text>
+<rect x="80" y="120" width="320" height="100" fill="#dbeafe" fill-opacity="0.5"/>
+<text x="240" y="145" text-anchor="middle" font-size="9" fill="#1e40af">الوسط 2 (أكثر كثافة)</text>
+<text x="240" y="100" text-anchor="middle" font-size="9" fill="#374151">الوسط 1 (أقل كثافة)</text>
+<line x1="240" y1="120" x2="240" y2="40" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="250" y="80" font-size="9" fill="#6b7280">العمود</text>
+<line x1="180" y1="40" x2="240" y2="120" stroke="#dc2626" stroke-width="3"/>
+<text x="190" y="75" font-size="10" fill="#dc2626" font-weight="bold">الشعاع الساقط</text>
+<line x1="240" y1="120" x2="280" y2="200" stroke="#16a34a" stroke-width="3"/>
+<text x="275" y="165" font-size="10" fill="#16a34a" font-weight="bold">الشعاع المنكسر</text>
+<path d="M 240 100 A 20 20 0 0 1 225 108" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="228" y="98" font-size="9" fill="#dc2626">θ₁</text>
+<path d="M 240 140 A 20 20 0 0 0 250 145" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="248" y="148" font-size="9" fill="#16a34a">θ₂</text>
+<text x="240" y="225" text-anchor="middle" font-size="10" fill="#5b21b6" font-weight="bold">عند الانتقال لوسط أكثر كثافة: ينحني نحو العمود</text>
+</svg>`
+};
+
+// ==================== WRITTEN QUESTIONS ====================
+const QUESTIONS = [
+{ section: 1, svg: 'fig_em_wave',
+  statement: { ar: '(a) اذكر خاصية واحدة للموجات الكهرومغناطيسية.\n(b) موجة راديو ترددها 1.3×10⁹ Hz وطولها الموجي 0.23 m. احسب سرعتها.\n(c) سرعة الضوء في الماء 2.3×10⁸ m/s وفي الزجاج 2.1×10⁸ m/s. أيهما أكبر؟', en: '(a) State one property of EM waves.\n(b) A radio wave has f = 1.3×10⁹ Hz and λ = 0.23 m. Calculate its speed.\n(c) Speed of light in water is 2.3×10⁸ m/s and in glass is 2.1×10⁸ m/s. Which is greater?' },
+  steps: [
+    { ar: '(a) الموجات الكهرومغناطيسية مستعرضة (تهتز عمودياً على اتجاه الانتشار) ويمكنها السفر في الفراغ.', en: '(a) EM waves are transverse (oscillate perpendicular to direction of travel) and can travel through vacuum.' },
+    { ar: '(b) القانون: v = f × λ', en: '(b) Law: v = f × λ' },
+    { ar: 'التعويض: v = (1.3×10⁹) × 0.23 = 2.99×10⁸ m/s', en: 'Substitute: v = (1.3×10⁹) × 0.23 = 2.99×10⁸ m/s' },
+    { ar: '(c) سرعة الضوء في الماء (2.3×10⁸) > سرعته في الزجاج (2.1×10⁸)', en: '(c) Speed in water (2.3×10⁸) > speed in glass (2.1×10⁸)' }
+  ],
+  final: { ar: '(a) مستعرضة (b) v ≈ 3×10⁸ m/s (c) الماء > الزجاج', en: '(a) Transverse (b) v ≈ 3×10⁸ m/s (c) Water > Glass' },
+  check: { ar: 'السرعة قريبة من سرعة الضوء في الفراغ ✓', en: 'Speed is close to speed of light in vacuum ✓' } },
+{ section: 1, svg: 'fig_magnet',
+  statement: { ar: '(a)(i) صف طريقة رسم المجال المغناطيسي لمغناطيس قضيب.\n(a)(ii) ارسم خطوط المجال.\n(b) أي ترتيب يسبب قوة تنافر بين مغناطيسين؟', en: '(a)(i) Describe how to draw the magnetic field of a bar magnet.\n(a)(ii) Draw the field lines.\n(b) Which arrangement causes repulsion between two magnets?' },
+  steps: [
+    { ar: '(a)(i) ضع المغناطيس تحت ورقة، انثر برادة حديد، اطرق الورقة برفق حتى تترتب البرادة.', en: '(a)(i) Place magnet under paper, sprinkle iron filings, tap gently to align.' },
+    { ar: '(a)(ii) خطوط منحنية تخرج من N وتدخل S، متقاربة عند الأقطاب ومتباعدة في المنتصف.', en: '(a)(ii) Curved lines from N to S, closer at poles and farther in middle.' },
+    { ar: '(b) الترتيب الذي يواجه فيه قطبان متشابهان (N مع N أو S مع S) يسبب تنافراً.', en: '(b) Arrangement where like poles face each other (N-N or S-S) causes repulsion.' }
+  ],
+  final: { ar: 'الأقطاب المتشابهة تتنافر', en: 'Like poles repel' },
+  check: { ar: 'يمكن استخدام بوصلة صغيرة بدلاً من برادة الحديد', en: 'Can use a small compass instead of iron filings' } },
+{ section: 2, svg: 'fig_boyle',
+  statement: { ar: 'غاز حجمه 0.015 m³ عند ضغط 1.01×10⁵ Pa. ضغط ليصبح حجمه 0.011 m³ (درجة الحرارة ثابتة). احسب الضغط الجديد.', en: 'A gas has volume 0.015 m³ at pressure 1.01×10⁵ Pa. It is compressed to 0.011 m³ (constant temperature). Calculate the new pressure.' },
+  steps: [
+    { ar: 'المعطيات: p₁ = 1.01×10⁵ Pa, V₁ = 0.015 m³, V₂ = 0.011 m³', en: 'Data: p₁ = 1.01×10⁵ Pa, V₁ = 0.015 m³, V₂ = 0.011 m³' },
+    { ar: 'القانون (بويل): p₁V₁ = p₂V₂', en: 'Law (Boyle): p₁V₁ = p₂V₂' },
+    { ar: 'التعويض: (1.01×10⁵)(0.015) = p₂(0.011)', en: 'Substitute: (1.01×10⁵)(0.015) = p₂(0.011)' },
+    { ar: 'الحل: p₂ = 1515/0.011 = 1.38×10⁵ Pa', en: 'Solve: p₂ = 1515/0.011 = 1.38×10⁵ Pa' }
+  ],
+  final: { ar: 'p₂ = 1.38 × 10⁵ Pa', en: 'p₂ = 1.38 × 10⁵ Pa' },
+  check: { ar: 'الضغط زاد لأن الحجم نقص (علاقة عكسية) ✓', en: 'Pressure increased because volume decreased (inverse relationship) ✓' } },
+{ section: 2,
+  statement: { ar: 'فسر ضغط الغاز باستخدام نموذج الجسيمات.', en: 'Explain gas pressure using the particle model.' },
+  steps: [
+    { ar: 'جسيمات الغاز تتحرك بشكل عشوائي وسريع.', en: 'Gas particles move randomly and rapidly.' },
+    { ar: 'تصطدم الجسيمات بجدران الوعاء باستمرار.', en: 'Particles collide with container walls continuously.' },
+    { ar: 'كل تصادم يسبب تغيراً في الزخم، مما يولد قوة على الجدار.', en: 'Each collision causes momentum change, generating force on the wall.' },
+    { ar: 'الضغط = مجموع القوى ÷ مساحة الجدار (P = F/A)', en: 'Pressure = total force ÷ wall area (P = F/A)' }
+  ],
+  final: { ar: 'الضغط ناتج عن تصادمات الجسيمات المستمرة بالجدران', en: 'Pressure results from continuous particle collisions with walls' },
+  check: { ar: 'زيادة درجة الحرارة ⇒ سرعة أكبر ⇒ تصادمات أقوى ⇒ ضغط أعلى', en: 'Higher temperature ⇒ faster particles ⇒ stronger collisions ⇒ higher pressure' } },
+{ section: 3, svg: 'fig_sound',
+  statement: { ar: '(a) ما مدى السمع البشري؟\n(b)(i) كيف تقيس الزمن الدوري لصوت باستخدام راسم ذبذبي؟\n(b)(ii) إذا كان T = 4.0×10⁻⁵ s، احسب التردد.', en: '(a) What is the human hearing range?\n(b)(i) How do you measure the period of a sound using an oscilloscope?\n(b)(ii) If T = 4.0×10⁻⁵ s, calculate the frequency.' },
+  steps: [
+    { ar: '(a) مدى السمع البشري: 20 Hz إلى 20,000 Hz', en: '(a) Human hearing range: 20 Hz to 20,000 Hz' },
+    { ar: '(b)(i) صل الميكروفون بالراسم، اضبط time-base، قس المسافة الأفقية لدورة كاملة، اضرب في قيمة time-base.', en: '(b)(i) Connect microphone to oscilloscope, adjust time-base, measure horizontal distance for one complete cycle, multiply by time-base setting.' },
+    { ar: '(b)(ii) القانون: f = 1/T', en: '(b)(ii) Law: f = 1/T' },
+    { ar: 'التعويض: f = 1/(4.0×10⁻⁵) = 25,000 Hz', en: 'Substitute: f = 1/(4.0×10⁻⁵) = 25,000 Hz' }
+  ],
+  final: { ar: '(a) 20-20,000 Hz (b) f = 25,000 Hz', en: '(a) 20-20,000 Hz (b) f = 25,000 Hz' },
+  check: { ar: 'هذا التردد فوق مدى السمع البشري (فوق صوتي)', en: 'This frequency is above human hearing range (ultrasonic)' } },
+{ section: 3, svg: 'fig_snell',
+  statement: { ar: 'شعاع ضوئي يسقط من الهواء (n = 1) على بلاستيك (n = 1.51) بزاوية سقوط 23.0°. احسب زاوية الانكسار.', en: 'A light ray travels from air (n = 1) into plastic (n = 1.51) at an angle of incidence of 23.0°. Calculate the angle of refraction.' },
+  steps: [
+    { ar: 'المعطيات: n₁ = 1, n₂ = 1.51, θ₁ = 23.0°', en: 'Data: n₁ = 1, n₂ = 1.51, θ₁ = 23.0°' },
+    { ar: 'القانون (سنل): n₁ sin θ₁ = n₂ sin θ₂', en: 'Law (Snell): n₁ sin θ₁ = n₂ sin θ₂' },
+    { ar: 'التعويض: 1 × sin(23.0°) = 1.51 × sin θ₂', en: 'Substitute: 1 × sin(23.0°) = 1.51 × sin θ₂' },
+    { ar: 'الحل: sin θ₂ = 0.3907/1.51 = 0.2587 ⇒ θ₂ = 15.0°', en: 'Solve: sin θ₂ = 0.3907/1.51 = 0.2587 ⇒ θ₂ = 15.0°' }
+  ],
+  final: { ar: 'θ₂ = 15.0°', en: 'θ₂ = 15.0°' },
+  check: { ar: 'الزاوية نقصت لأن الضوء انتقل لوسط أكثر كثافة ✓', en: 'Angle decreased because light entered a denser medium ✓' } },
+{ section: 3,
+  statement: { ar: 'احسب الزاوية الحرجة للضوء عند الانتقال من الماس (n = 2.4) إلى الهواء.', en: 'Calculate the critical angle for light traveling from diamond (n = 2.4) to air.' },
+  steps: [
+    { ar: 'المعطيات: n = 2.4 (الماس إلى الهواء)', en: 'Data: n = 2.4 (diamond to air)' },
+    { ar: 'القانون: sin c = 1/n', en: 'Law: sin c = 1/n' },
+    { ar: 'التعويض: sin c = 1/2.4 = 0.4167', en: 'Substitute: sin c = 1/2.4 = 0.4167' },
+    { ar: 'الحل: c = sin⁻¹(0.4167) = 24.6°', en: 'Solve: c = sin⁻¹(0.4167) = 24.6°' }
+  ],
+  final: { ar: 'c = 24.6°', en: 'c = 24.6°' },
+  check: { ar: 'الزاوية الحرجة صغيرة لأن الماس كثيف جداً ⇒ لمعان شديد', en: 'Small critical angle because diamond is very dense ⇒ high brilliance' } },
+{ section: 4,
+  statement: { ar: '(a) ماذا يحدث لطول موجات الضوء عندما تبتعد المجرة عنا؟\n(b) أي المجرات أبعد: A بسرعة 600 km/s أم B بسرعة 940 km/s؟\n(c) كيف تدعم هذه الملاحظات نظرية الانفجار العظيم؟', en: '(a) What happens to the wavelength of light when a galaxy moves away from us?\n(b) Which galaxy is farther: A at 600 km/s or B at 940 km/s?\n(c) How do these observations support the Big Bang theory?' },
+  steps: [
+    { ar: '(a) تتمدد الموجات ⇒ يزيد الطول الموجي ⇒ انزياح نحو الأحمر (Redshift)', en: '(a) Waves stretch ⇒ wavelength increases ⇒ redshift' },
+    { ar: '(b) وفقاً لقانون هابل: سرعة أكبر = مسافة أكبر ⇒ المجرة B أبعد', en: '(b) According to Hubble\'s law: greater speed = greater distance ⇒ Galaxy B is farther' },
+    { ar: '(c) جميع المجرات تبتعد (Redshift) والمجرات الأبعد تتحرك أسرع ⇒ الكون يتوسع ⇒ كان نقطة صغيرة في الماضي', en: '(c) All galaxies moving away (Redshift) and farther ones move faster ⇒ universe expanding ⇒ was a small point in the past' }
+  ],
+  final: { ar: 'الانزياح الأحمر + قانون هابل = كون متوسع = انفجار عظيم', en: 'Redshift + Hubble\'s law = expanding universe = Big Bang' },
+  check: { ar: 'دليل آخر: إشعاع الخلفية الكونية الميكروي (CMBR)', en: 'Another evidence: Cosmic Microwave Background Radiation (CMBR)' } },
+{ section: 4,
+  statement: { ar: 'صف عملية الانشطار النووي المتحكم به في مفاعل نووي باستخدام U-235.', en: 'Describe the controlled nuclear fission process in a nuclear reactor using U-235.' },
+  steps: [
+    { ar: 'يتم قذف نواة U-235 بنيوترون بطيء فتصبح غير مستقرة (U-236).', en: 'U-235 nucleus is bombarded with a slow neutron, becoming unstable (U-236).' },
+    { ar: 'تنقسم النواة إلى نواتين أصغر + طاقة هائلة + 2-3 نيوترونات سريعة.', en: 'Nucleus splits into two smaller nuclei + huge energy + 2-3 fast neutrons.' },
+    { ar: 'النيوترونات الناتجة تصطدم بنوى أخرى ⇒ تفاعل متسلسل.', en: 'Resulting neutrons hit other nuclei ⇒ chain reaction.' },
+    { ar: 'التحكم: قضبان التحكم (بورون/كادميوم) تمتص النيوترونات الزائدة.', en: 'Control: Control rods (boron/cadmium) absorb excess neutrons.' },
+    { ar: 'المهدئ (ماء/جرافيت) يبطئ النيوترونات لزيادة فرصة الامتصاص.', en: 'Moderator (water/graphite) slows neutrons to increase absorption chance.' }
+  ],
+  final: { ar: 'تفاعل متسلسل متحكم به بقضبان ومهدئ', en: 'Controlled chain reaction with rods and moderator' },
+  check: { ar: 'بدون التحكم يخرج التفاعل عن السيطرة (قنبلة نووية)', en: 'Without control, reaction goes out of control (nuclear bomb)' } },
+{ section: 4,
+  statement: { ar: '(a)(i) اكتب معادلة تحلل ألفا للثوريوم-232.\n(a)(ii) لماذا تُخزن العينات المشعة في حاويات مبطنة بالرصاص؟', en: '(a)(i) Write the alpha decay equation for Thorium-232.\n(a)(ii) Why are radioactive samples stored in lead-lined containers?' },
+  steps: [
+    { ar: '(a)(i) جسيم ألفا = نواة هيليوم (⁴₂He)', en: '(a)(i) Alpha particle = helium nucleus (⁴₂He)' },
+    { ar: 'المعادلة: ²³²₉₀Th → ²²⁸₈₈Ra + ⁴₂He', en: 'Equation: ²³²₉₀Th → ²²⁸₈₈Ra + ⁴₂He' },
+    { ar: '(a)(ii) الإشعاعات النووية مؤينة وخطرة على الخلايا الحية.', en: '(a)(ii) Nuclear radiation is ionizing and dangerous to living cells.' },
+    { ar: 'الرصاص مادة كثيفة تمتص الإشعاعات وتمنع تسربها.', en: 'Lead is a dense material that absorbs radiation and prevents leakage.' }
+  ],
+  final: { ar: '²³²₉₀Th → ²²⁸₈₈Ra + ⁴₂He | الرصاص يحجب الإشعاع', en: '²³²₉₀Th → ²²⁸₈₈Ra + ⁴₂He | Lead shields radiation' },
+  check: { ar: 'العدد الكتلي: 232 = 228 + 4 ✓ | العدد الذري: 90 = 88 + 2 ✓', en: 'Mass number: 232 = 228 + 4 ✓ | Atomic number: 90 = 88 + 2 ✓' } }
+];
+
+const CHECKLIST = [
+  { ar: 'كتبت المعطيات بوضوح', en: 'Stated data clearly' },
+  { ar: 'اخترت القانون الصحيح', en: 'Chose correct law' },
+  { ar: 'عوّضت بالقيم بدقة', en: 'Substituted values accurately' },
+  { ar: 'كتبت النتيجة بالوحدة', en: 'Stated result with unit' }
+];
+
+// ==================== RENDER & STATE ====================
+function renderExam(){
+  const c = document.getElementById('exam-content'); let html = '', sec = 0;
+  const sectionNames = [
+    { ar: '⚡ القسم الأول: الموجات الكهرومغناطيسية والمغناطيسية', en: '⚡ Part One: Electromagnetic Waves & Magnetism' },
+    { ar: '📊 القسم الثاني: الغازات والضغط', en: '📊 Part Two: Gases & Pressure' },
+    { ar: '🔊 القسم الثالث: الصوت والانكسار', en: '🔊 Part Three: Sound & Refraction' },
+    { ar: '🌌 القسم الرابع: الفيزياء الفلكية والنووية', en: '🌌 Part Four: Astrophysics & Nuclear Physics' }
+  ];
+  QUESTIONS.forEach((q,i)=>{
+    if(q.section!==sec){ sec=q.section; html += '<div class="section-head">'+sectionNames[sec-1][currentLang]+'</div>'; }
+    html += '<div class="q-card" id="card-'+i+'">';
+    html += '<div class="flex flex-wrap items-center justify-between gap-2 mb-3"><span class="bg-amber-700 text-white font-extrabold rounded-full w-9 h-9 flex items-center justify-center">'+(i+1)+'</span><span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1">10 '+(currentLang==='ar'?'درجات':'pts')+'</span></div>';
+    html += '<div class="q-statement arabic-math">'+q.statement[currentLang].replace(/\n/g,'<br>')+'</div>';
+    if(q.svg) html += '<div class="graph-container">'+svgGraphs[q.svg]+'</div>';
+    html += '<p class="text-sm font-bold text-amber-800 mt-3 mb-1">✍️ '+(currentLang==='ar'?'الحل:':'Solution:')+'</p>';
+    html += '<textarea class="answer-area" id="sol-'+i+'" placeholder="'+(currentLang==='ar'?'اكتب حلّك: المعطيات ← القانون ← التعويض ← الناتج بالوحدة':'Write: data → law → substitution → result with unit')+'"></textarea>';
+    html += '<div class="flex flex-wrap gap-2 mt-3 no-print">';
+    CHECKLIST.forEach((ch,j)=>{ const ck=(studentChecks[i]&&studentChecks[i][j])?'checked':''; html += '<label class="check-item"><input type="checkbox" data-q="'+i+'" data-c="'+j+'" '+ck+'> '+ch[currentLang]+'</label>'; });
+    html += '</div>';
+    html += '<div class="flex flex-wrap items-center justify-between gap-3 mt-4 no-print">';
+    html += '<button onclick="toggleModel('+i+')" class="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-2 rounded-lg font-bold transition">🔑 '+(currentLang==='ar'?'الحل النموذجي':'Model solution')+'</button>';
+    html += '<label class="flex items-center gap-2 text-sm font-bold text-amber-800">'+(currentLang==='ar'?'الدرجة الممنوحة:':'Score:')+' <input type="number" min="0" max="10" step="0.5" class="score-input" id="score-'+i+'" data-q="'+i+'"> / 10</label>';
+    html += '</div>';
+    html += '<div class="model-box" id="model-'+i+'" style="display:none">';
+    html += '<p class="font-extrabold text-green-800 mb-2">'+(currentLang==='ar'?'✅ الحل النموذجي:':'✅ Model solution:')+'</p>';
+    q.steps.forEach((s,k)=>{ html += '<div class="model-step"><span class="step-no">'+(k+1)+'</span>'+s[currentLang]+'</div>'; });
+    html += '<div class="final-answer">'+q.final[currentLang]+'</div>';
+    html += '<p class="text-xs text-green-700 mt-2 font-bold">'+q.check[currentLang]+'</p></div></div>';
+  });
+  c.innerHTML = html;
+  QUESTIONS.forEach((q,i)=>{ const ta=document.getElementById('sol-'+i); if(ta&&studentAnswers[i]) ta.value=studentAnswers[i]; const sc=document.getElementById('score-'+i); if(sc&&studentScores[i]!==undefined&&studentScores[i]!=='') sc.value=studentScores[i]; });
+  attachListeners();
+}
+
+function attachListeners(){
+  const c=document.getElementById('exam-content');
+  c.addEventListener('input',e=>{
+    if(e.target.classList.contains('answer-area')){ studentAnswers[e.target.id.replace('sol-','')]=e.target.value; saveState(false); }
+    if(e.target.classList.contains('score-input')){ studentScores[e.target.dataset.q]=e.target.value; saveState(false); }
+  });
+  c.addEventListener('change',e=>{
+    if(e.target.type==='checkbox'){ const i=e.target.dataset.q, j=e.target.dataset.c; if(!studentChecks[i]) studentChecks[i]={}; studentChecks[i][j]=e.target.checked; saveState(true); }
+    if(e.target.classList.contains('score-input')||e.target.classList.contains('answer-area')) saveState(true);
+  });
+}
+
+function toggleModel(i){ const m=document.getElementById('model-'+i); m.style.display=(m.style.display==='none')?'block':'none'; }
+function toggleAllModels(){ modelsVisible=!modelsVisible; QUESTIONS.forEach((q,i)=>{ document.getElementById('model-'+i).style.display=modelsVisible?'block':'none'; }); }
+
+function gradeExam(){
+  let total=0; const rows=[];
+  QUESTIONS.forEach((q,i)=>{ let v=parseFloat(studentScores[i]); if(isNaN(v)) v=0; v=Math.max(0,Math.min(10,v)); total+=v; rows.push({i:i,score:v,hasWork:(studentAnswers[i]||'').trim().length>0}); });
+  document.getElementById('res-total').textContent=total+' / 100';
+  document.getElementById('res-name').textContent=document.getElementById('studentName').value||(currentLang==='ar'?'طالب':'Student');
+  document.getElementById('res-date').textContent=document.getElementById('examDate').value||new Date().toLocaleDateString();
+  document.getElementById('success-percent').textContent=total+'%';
+  const badge=document.getElementById('success-badge'); let cls,txt;
+  if(total>=90){cls='bg-green-100 text-green-800';txt=currentLang==='ar'?'🌟 ممتاز جداً':'🌟 Outstanding';}
+  else if(total>=75){cls='bg-yellow-100 text-yellow-800';txt=currentLang==='ar'?'👏 ممتاز':'👏 Excellent';}
+  else if(total>=50){cls='bg-blue-100 text-blue-800';txt=currentLang==='ar'?'👍 جيد':'👍 Good';}
+  else{cls='bg-red-100 text-red-800';txt=currentLang==='ar'?'💪 يحتاج تحسين':'💪 Needs improvement';}
+  badge.className='inline-block px-4 py-1 rounded-full font-bold '+cls; badge.textContent=txt;
+  document.getElementById('per-problem-scores').innerHTML=rows.map(r=>'<div class="flex justify-between items-center p-2 bg-white rounded-lg border border-gray-200"><span class="font-bold text-gray-700">'+(currentLang==='ar'?'المسألة':'Problem')+' '+(r.i+1)+(r.hasWork?'':(currentLang==='ar'?' ⚠️ بدون كتابة حل':' ⚠️ no written work'))+'</span><span class="font-extrabold text-amber-700">'+r.score+' / 10</span></div>').join('');
+  document.getElementById('results-panel').classList.remove('hidden');
+  document.getElementById('results-panel').scrollIntoView({behavior:'smooth'});
+}
+
+function sendResultsToEmail(){
+  const btn=document.getElementById('sendEmailBtn'), status=document.getElementById('emailStatus');
+  btn.disabled=true; btn.textContent=currentLang==='ar'?'⏳ جاري الإرسال...':'⏳ Sending...';
+  const name=document.getElementById('studentName').value||'N/A', klass=document.getElementById('studentClass').value||'N/A', date=document.getElementById('examDate').value||new Date().toLocaleDateString(), total=document.getElementById('res-total').textContent;
+  let html='<div style="font-family:Arial;direction:rtl"><h2>📝 امتحان فيزياء 11 عام كتابي شامل</h2><p><b>الاسم:</b> '+name+' | <b>الشعبة:</b> '+klass+' | <b>التاريخ:</b> '+date+'</p><p><b>المجموع:</b> '+total+'</p><hr>';
+  QUESTIONS.forEach((q,i)=>{
+    const ans=(studentAnswers[i]||'(لم يُكتب حل)').replace(/\n/g,'<br>');
+    const sc=(studentScores[i]!==undefined&&studentScores[i]!=='')?studentScores[i]:'—';
+    html+='<div style="border:1px solid #ccc;border-radius:8px;padding:10px;margin:10px 0"><p style="background:#fef3c7;padding:6px;border-radius:6px"><b>مسألة '+(i+1)+':</b> '+q.statement.ar.replace(/\n/g,'<br>')+' <span style="color:#b45309">(الدرجة: '+sc+'/10)</span></p><p><b>حل الطالب:</b><br>'+ans+'</p><p style="color:#166534"><b>الحل النموذجي:</b> '+q.steps.map(s=>s.ar).join(' ← ')+' ⇒ <b>'+q.final.ar+'</b></p></div>';
+  });
+  html+='</div>';
+  emailjs.send(SERVICE_ID,TEMPLATE_ID,{to_email:TARGET_EMAIL,student_name:name,student_class:klass,exam_date:date,total_score:total,success_rate:total+'%',grade:document.getElementById('success-badge').textContent,answers_table:html})
+  .then(()=>{ status.textContent=currentLang==='ar'?'✅ أُرسلت الإجابات والدرجات بنجاح':'✅ Sent successfully'; status.style.color='#16a34a'; btn.disabled=false; })
+  .catch(err=>{ status.textContent=currentLang==='ar'?'❌ فشل الإرسال':'❌ Failed'; status.style.color='#dc2626'; btn.disabled=false; console.error(err); });
+}
+
+// ==================== TIMER / LANG / INIT ====================
+function updateTimerDisplay(){ const m=Math.floor(timeRemaining/60), s=timeRemaining%60; document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+function startTimer(){ updateTimerDisplay(); timerInterval=setInterval(()=>{ timeRemaining--; updateTimerDisplay(); if(timeRemaining%60===0) saveState(false); if(timeRemaining<=600) document.getElementById('timer').classList.add('timer-warning'); if(timeRemaining<=0){ clearInterval(timerInterval); alert(currentLang==='ar'?'⏰ انتهى الوقت!':"⏰ Time's up!"); } },1000); }
+function setLanguage(lang){ currentLang=lang; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; document.getElementById('btn-ar').classList.toggle('active',lang==='ar'); document.getElementById('btn-en').classList.toggle('active',lang==='en'); document.body.classList.toggle('en-mode',lang==='en'); document.querySelectorAll('[data-ar]').forEach(el=>{ el.textContent=el.getAttribute('data-'+lang); }); renderExam(); saveState(false); }
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const saved=loadState();
+  if(saved){ currentLang=saved.lang||'ar'; studentAnswers=saved.answers||{}; studentScores=saved.scores||{}; studentChecks=saved.checks||{}; timeRemaining=(saved.timeRemaining!==undefined)?saved.timeRemaining:TOTAL_TIME; document.getElementById('studentName').value=saved.studentName||''; document.getElementById('studentClass').value=saved.studentClass||''; document.getElementById('examDate').value=saved.examDate||''; }
+  document.getElementById('btn-ar').classList.toggle('active',currentLang==='ar');
+  document.getElementById('btn-en').classList.toggle('active',currentLang==='en');
+  document.body.classList.toggle('en-mode',currentLang==='en');
+  document.documentElement.lang=currentLang; document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el=>{ el.textContent=el.getAttribute('data-'+currentLang); });
+  ['studentName','studentClass','examDate'].forEach(id=>{ const el=document.getElementById(id); el.addEventListener('input',()=>saveState(false)); el.addEventListener('blur',()=>saveState(true)); });
+  renderExam();
+  startTimer();
+});
+window.addEventListener('beforeunload',()=>saveState(false));
+</script>
+</body>
+</html>
